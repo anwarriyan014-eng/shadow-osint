@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d13">
+  <meta name="description" content="SHADOW OSINT — a public-source research dashboard for authorized investigations.">
+  <title>SHADOW OSINT | Public-source intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Shadow OSINT home">
+        <span class="brand-mark">S<span>⌁</span></span>
+        <span><strong>SHADOW<span class="accent"> OSINT</span></strong><small>PUBLIC SOURCE INTELLIGENCE</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-page="dashboard"><span>◫</span> Overview</button>
+        <button class="nav-item" data-page="investigate"><span>⌕</span> Investigation</button>
+        <button class="nav-item" data-page="resources"><span>↗</span> OSINT resources</button>
+        <button class="nav-item" data-page="history"><span>◷</span> Activity history</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-card"><span class="status-dot"></span><div><b>LOCAL SESSION</b><small>Browser workspace active</small></div></div>
+        <div class="side-note">Use public information responsibly. Investigate only your own assets or information you are authorized to assess.</div>
+        <div class="version">SHADOW OSINT <span>v1.0.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand">SHADOW<span class="accent"> OSINT</span></div>
+        <div class="breadcrumb">WORKSPACE <span>/</span> <b id="crumb">OVERVIEW</b></div>
+        <div class="top-right"><span class="live-pill"><i></i> SYSTEM READY</span><span class="avatar">SO</span></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="hero">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> OPEN-SOURCE INTELLIGENCE WORKSPACE</div>
+            <h1>See the public<br><span class="gradient-text">digital landscape.</span></h1>
+            <p class="hero-copy">A focused workspace for researching public records, checking your digital footprint, and understanding internet-facing assets.</p>
+            <button class="primary-btn" data-goto="investigate">Start an investigation <span>↗</span></button>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+            <div class="radar-core"><span>⌁</span></div><div class="radar-sweep"></div>
+            <span class="radar-tag tag-one">PUBLIC DATA</span><span class="radar-tag tag-two">RESEARCH</span><span class="radar-tag tag-three">VERIFY</span>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>Intelligence modules</h2></div><span class="subtle">06 MODULES AVAILABLE</span></div>
+        <div class="module-grid">
+          <button class="module-card" data-module="domain"><span class="module-icon">◎</span><span class="module-title">Domain lookup</span><span class="module-desc">Public registration and RDAP records.</span><span class="module-arrow">↗</span></button>
+          <button class="module-card" data-module="ip"><span class="module-icon">⌖</span><span class="module-title">IP intelligence</span><span class="module-desc">Public IP registration and network ranges.</span><span class="module-arrow">↗</span></button>
+          <button class="module-card" data-module="dns"><span class="module-icon">⌁</span><span class="module-title">DNS records</span><span class="module-desc">Review public DNS responses.</span><span class="module-arrow">↗</span></button>
+          <button class="module-card" data-module="username"><span class="module-icon">♙</span><span class="module-title">Username search</span><span class="module-desc">Search publicly indexed profile pages.</span><span class="module-arrow">↗</span></button>
+          <button class="module-card" data-module="email"><span class="module-icon">✉</span><span class="module-title">Email self-audit</span><span class="module-desc">Check format and domain mail records.</span><span class="module-arrow">↗</span></button>
+          <button class="module-card" data-module="metadata"><span class="module-icon">▤</span><span class="module-title">File properties</span><span class="module-desc">Inspect basic local file information.</span><span class="module-arrow">↗</span></button>
+        </div>
+        <div class="bottom-grid">
+          <div class="panel"><div class="panel-head"><div><span class="eyebrow">SESSION METRICS</span><h3>Activity snapshot</h3></div><span class="panel-symbol">◷</span></div><div class="metric-row"><div><strong id="metric-count">00</strong><small>Lookups this session</small></div><div><strong>06</strong><small>Available modules</small></div><div><strong>LOCAL</strong><small>History storage</small></div></div></div>
+          <div class="panel safety-panel"><div class="panel-head"><div><span class="eyebrow">RESPONSIBLE RESEARCH</span><h3>Safety first</h3></div><span class="panel-symbol">◇</span></div><p>SHADOW OSINT is designed for public-source research and self-audits. It does not access private accounts, bypass authentication, or track people covertly.</p></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-investigate">
+        <div class="page-title"><div class="eyebrow"><span class="eyebrow-line"></span> RESEARCH CONSOLE</div><h1>Investigation <span class="gradient-text">workspace.</span></h1><p>Choose a module, enter a target you are authorized to assess, and query public sources.</p></div>
+        <div class="investigation-layout">
+          <div class="panel console-panel">
+            <div class="console-top"><div><span class="eyebrow">LOOKUP CONFIGURATION</span><h3>New public lookup</h3></div><span class="console-badge">● READY</span></div>
+            <div class="module-select" id="module-select">
+              <button class="select-chip selected" data-module="domain">◎ Domain</button><button class="select-chip" data-module="ip">⌖ IP address</button><button class="select-chip" data-module="dns">⌁ DNS</button><button class="select-chip" data-module="username">♙ Username</button><button class="select-chip" data-module="email">✉ Email audit</button><button class="select-chip" data-module="metadata">▤ File info</button>
+            </div>
+            <div class="input-description" id="module-description">Look up public domain registration and RDAP information.</div>
+            <label class="input-label" id="target-label" for="target">DOMAIN NAME</label>
+            <input id="target" class="text-input" placeholder="example.com" autocomplete="off" spellcheck="false">
+            <div class="input-hint" id="input-hint">Only investigate domains you own or are authorized to assess.</div>
+            <div id="file-picker" class="file-picker hidden"><input type="file" id="local-file"><small>Selected file stays in your browser. No upload is performed.</small></div>
+            <button id="run-lookup" class="primary-btn run-btn">Run public lookup <span>→</span></button>
+            <div id="result-area" class="result-area hidden" aria-live="polite"></div>
+          </div>
+          <aside class="panel side-info"><span class="eyebrow">SOURCE NOTES</span><h3>How results work</h3><div class="info-item"><span>01</span><div><b>Public endpoints</b><p>RDAP and DNS queries use publicly accessible services.</p></div></div><div class="info-item"><span>02</span><div><b>Search links</b><p>Username searches open search engines; they do not verify identity.</p></div></div><div class="info-item"><span>03</span><div><b>Local inspection</b><p>File properties are read in your browser and are not uploaded.</p></div></div><div class="notice"><b>Important</b><p>Results can be incomplete or outdated. A match is not proof that two accounts or records belong to the same person.</p></div></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-resources">
+        <div class="page-title"><div class="eyebrow"><span class="eyebrow-line"></span> REFERENCE DIRECTORY</div><h1>OSINT <span class="gradient-text">resources.</span></h1><p>A curated starting point for public records and defensive research.</p></div>
+        <div class="resource-grid">
+          <a class="resource-card" href="https://lookup.icann.org/" target="_blank" rel="noopener noreferrer"><span>◎</span><b>ICANN Lookup</b><p>Domain registration information.</p><small>DOMAIN RECORDS ↗</small></a>
+          <a class="resource-card" href="https://rdap.org/" target="_blank" rel="noopener noreferrer"><span>◉</span><b>RDAP</b><p>Registration data access protocol.</p><small>PUBLIC REGISTRY ↗</small></a>
+          <a class="resource-card" href="https://dns.google/" target="_blank" rel="noopener noreferrer"><span>⌁</span><b>Google Public DNS</b><p>Public DNS-over-HTTPS interface.</p><small>DNS LOOKUP ↗</small></a>
+          <a class="resource-card" href="https://crt.sh/" target="_blank" rel="noopener noreferrer"><span>▤</span><b>crt.sh</b><p>Certificate transparency search.</p><small>CERTIFICATES ↗</small></a>
+          <a class="resource-card" href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer"><span>◇</span><b>VirusTotal</b><p>Public file and URL reputation checks.</p><small>THREAT CONTEXT ↗</small></a>
+          <a class="resource-card" href="https://search.censys.io/" target="_blank" rel="noopener noreferrer"><span>⌖</span><b>Censys</b><p>Search indexed internet-facing assets.</p><small>ASSET RESEARCH ↗</small></a>
+          <a class="resource-card" href="https://www.shodan.io/" target="_blank" rel="noopener noreferrer"><span>⌗</span><b>Shodan</b><p>Search engine for internet-connected devices.</p><small>ASSET RESEARCH ↗</small></a>
+          <a class="resource-card" href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer"><span>✉</span><b>Have I Been Pwned</b><p>Check your own email against known breaches.</p><small>SELF-AUDIT ↗</small></a>
+        </div>
+      </section>
+
+      <section class="page" id="page-history">
+        <div class="page-title"><div class="eyebrow"><span class="eyebrow-line"></span> LOCAL SESSION</div><h1>Activity <span class="gradient-text">history.</span></h1><p>Recent lookup actions in this browser session.</p></div>
+        <div class="panel history-panel"><div class="panel-head"><div><span class="eyebrow">RECENT ACTIVITY</span><h3>Lookup log</h3></div><button id="clear-history" class="ghost-btn">Clear history</button></div><div id="history-list" class="history-list"><div class="empty-state">No activity yet. Your lookup history will appear here.</div></div></div>
+        <p class="footnote">History is kept in this page session only and is cleared when you close or refresh the page.</p>
+      </section>
+      <footer class="footer"><span>SHADOW OSINT <b>·</b> PUBLIC-SOURCE RESEARCH</span><span>BUILT FOR RESPONSIBLE INVESTIGATION</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
